@@ -30,13 +30,13 @@ function PolycosmosGhostAdminOverride.GiveItemTitle(displayName)
 		if (GameState.ClientGameSettings["WeaponSanity"]==0) then
 			return displayName
 		else
-			return displayName
+			return PolycosmosGhostAdminOverride.GiveAPItemAtLocation(displayName.." Location")
 		end
 	elseif (PolycosmosCosmeticsManager.GiveCosmeticLocationData(displayName) ~= nil) then
 		if (GameState.ClientGameSettings["StoreSanity"]==0) then
 			return displayName
 		else
-			return displayName
+			return PolycosmosGhostAdminOverride.GiveAPItemAtLocation(PolycosmosCosmeticsManager.GiveCosmeticLocationData(displayName).ClientNameLocation)
 		end
 	else
 		return displayName
@@ -47,28 +47,20 @@ end
 ------------------------------------------------------
 
 function PolycosmosGhostAdminOverride.GiveItemDescription(displayName)
-	local prefix = ""
-	local item = ""
 	if not GameState.ClientDataIsLoaded then
-		item = "Polycosmos data not loaded. Connect to server before opening this menu."
+		return "Polycosmos data not loaded. Connect to server before opening this menu."
 	end
 		
 	if (PolycosmosWeaponManager.IsWeaponLocation(displayName.." Location") == true) then
 		if not (GameState.ClientGameSettings["WeaponSanity"]==0) then
-			prefix = "Archipelago Item: "
-			item = PolycosmosGhostAdminOverride.GiveAPItemAtLocation(displayName.." Location")
+			return "Archipelago Unlock" --these can be expanded later to clarify progression level, but for now this is enough to show that the item is from AP
 		end
 	elseif (PolycosmosCosmeticsManager.GiveCosmeticLocationData(displayName) ~= nil) then
 		if not (GameState.ClientGameSettings["StoreSanity"]==0) then
-			prefix = "Archipelago Item: "
-			item = PolycosmosGhostAdminOverride.GiveAPItemAtLocation(PolycosmosCosmeticsManager.GiveCosmeticLocationData(displayName).ClientNameLocation)
+			return "Archipelago Unlock"
 		end
 	end
-	local luaValueDescription = {
-		APPrefix = prefix,
-		HintText = item
-	}
-	return luaValueDescription
+	return displayName
 end
 
 
@@ -262,7 +254,7 @@ function PolycosmosGhostAdminOverride.DisplayCosmeticsOverride( screen, slotName
 
 		-- Description
 		CreateTextBoxWithFormat(MergeTables({ Id = components[purchaseButtonKey].Id,
-			Text = displayName,
+			Text = Description, --We can override the description here to show another item!
 			OffsetX = -355,
 			OffsetY = -4,
 			Format = "BaseFormat",
@@ -280,7 +272,6 @@ function PolycosmosGhostAdminOverride.DisplayCosmeticsOverride( screen, slotName
 				OpacityWithOwner = true,
 			},
 		}, LocalizationData.GhostAdminScreen.CosmeticDescription))
-		ModifyTextBox({Id = components[purchaseButtonKey].Id, LuaKey = "TempTextData", LuaValue = Description})
 
 		components[purchaseButtonKey].OnPressedFunctionName = "HandleGhostAdminPurchase"
 		if not firstUseable then
@@ -405,7 +396,7 @@ function PolycosmosGhostAdminOverride.DisplayCosmeticsOverride( screen, slotName
 
 		-- Description
 		CreateTextBoxWithFormat(MergeTables({ Id = components[purchaseButtonKey].Id,
-			Text = displayName,
+			Text = Description,
 			OffsetX = -355,
 			OffsetY = -4,
 			Format = "BaseFormat",
@@ -423,7 +414,6 @@ function PolycosmosGhostAdminOverride.DisplayCosmeticsOverride( screen, slotName
 				OpacityWithOwner = true,
 			},
 		}, LocalizationData.GhostAdminScreen.CosmeticDescription))
-		ModifyTextBox({Id = components[purchaseButtonKey].Id, LuaKey = "TempTextData", LuaValue = Description})
 
 		if not firstUseable then
 			TeleportCursor({ OffsetX = itemLocationX, OffsetY = itemLocationY, ForceUseCheck = true })

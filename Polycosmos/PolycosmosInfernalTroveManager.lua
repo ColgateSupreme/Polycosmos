@@ -19,7 +19,7 @@ ModUtil.Path.Wrap("EndChallengeEncounter", function(baseFunc, challengeEncounter
     if failed then
         return baseFunc(challengeEncounter)
     end
-
+    
     if challengeSwitch.APStartTime then
         local elapsedTime = _worldTime - challengeSwitch.APStartTime - challengeEncounter.DecayStartDelay
 
@@ -48,7 +48,7 @@ ModUtil.Path.Wrap("EndChallengeEncounter", function(baseFunc, challengeEncounter
     end
     trovesChecked = trovesChecked or 0
     GameState.TrovesCompleted[troveRegion] = trovesChecked + 1
-
+    
     for _, count in pairs(GameState.TrovesCompleted) do
         totalCount = totalCount + count
     end
@@ -59,7 +59,7 @@ ModUtil.Path.Wrap("EndChallengeEncounter", function(baseFunc, challengeEncounter
     end
 
     -- report completed troves through styxscribe so tracker can access them
-    StyxScribe.Send(styx_scribe_send_prefix.."Troves Completed-"..totalCount)
+    --StyxScribe.Send(styx_scribe_send_prefix.."Troves Completed-"..totalCount)
     return baseFunc(challengeEncounter)
 
 end)

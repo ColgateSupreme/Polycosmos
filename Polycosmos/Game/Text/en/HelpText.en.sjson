@@ -4,32 +4,37 @@
     {
       Id = "Sword Weapon Unlock"
       DisplayName = "Infernal Arms, Stygian Blade"
-      Description = "Unlock the {#BoldFormat}Stygian Blade {#PreviousFormat} in the Arsenal Room."
+      Description = "{#ItalicFormat}{$TempTextData.APPrefix}{#PreviousFormat}{#BoldFormatGraft}{$TempTextData.HintText}{#PreviousFormat}\n Unlock the {#BoldFormat}Stygian Blade {#PreviousFormat} in the Arsenal Room."
     }
     {
       Id = "Spear Weapon Unlock"
       DisplayName = "Infernal Arms, Eternal Spear"
-      Description = "Unlock the {#BoldFormat}Eternal Spear {#PreviousFormat} in the Arsenal Room."
+      Description = "{#ItalicFormat}{$TempTextData.APPrefix}{#PreviousFormat}{#BoldFormatGraft}{$TempTextData.HintText}{#PreviousFormat}\n Unlock the {#BoldFormat}Eternal Spear {#PreviousFormat} in the Arsenal Room."
     }
     {
       Id = "Shield Weapon Unlock"
       DisplayName = "Infernal Arms, Shield of Chaos"
-      Description = "Unlock the {#BoldFormat}Shield of Chaos {#PreviousFormat} in the Arsenal Room."
+      Description = "{#ItalicFormat}{$TempTextData.APPrefix}{#PreviousFormat}{#BoldFormatGraft}{$TempTextData.HintText}{#PreviousFormat}\n Unlock the {#BoldFormat}Shield of Chaos {#PreviousFormat} in the Arsenal Room."
     }
     {
       Id = "Bow Weapon Unlock"
       DisplayName = "Infernal Arms, Heart-Seeking Bow"
-      Description = "Unlock the {#BoldFormat}Heart-Seeking Bow {#PreviousFormat} in the Arsenal Room."
+      Description = "{#ItalicFormat}{$TempTextData.APPrefix}{#PreviousFormat}{#BoldFormatGraft}{$TempTextData.HintText}{#PreviousFormat}\n Unlock the {#BoldFormat}Heart-Seeking Bow {#PreviousFormat} in the Arsenal Room."
     }
     {
       Id = "Fist Weapon Unlock"
       DisplayName = "Infernal Arms, Twin Fists of Malphon"
-      Description = "Unlock the {#BoldFormat}Twin Fists of Malphon {#PreviousFormat} in the Arsenal Room."
+      Description = "{#ItalicFormat}{$TempTextData.APPrefix}{#PreviousFormat}{#BoldFormatGraft}{$TempTextData.HintText}{#PreviousFormat}\n Unlock the {#BoldFormat}Twin Fists of Malphon {#PreviousFormat} in the Arsenal Room."
     }
     {
       Id = "Gun Weapon Unlock"
       DisplayName = "Infernal Arms, Adamant Rail"
-      Description = "Unlock the {#BoldFormat}Adamant Rail {#PreviousFormat} in the Arsenal Room."
+      Description = "{#ItalicFormat}{$TempTextData.APPrefix}{#PreviousFormat}{#BoldFormatGraft}{$TempTextData.HintText}{#PreviousFormat}\n Unlock the {#BoldFormat}Adamant Rail {#PreviousFormat} in the Arsenal Room."
+    }
+    {
+      Id = "Archipelago Unlock"
+      DisplayName = "Archipelago Item"
+      Description = "An item from the {#BoldFormatGraft}multiworld{#PreviousFormat}."
     }
   ]
 }

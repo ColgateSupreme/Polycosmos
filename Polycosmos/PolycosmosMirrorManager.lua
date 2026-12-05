@@ -414,6 +414,15 @@ ModUtil.Path.Wrap("HandleMetaUpgradeInput", function(baseFunc, screen, button)
 			local mirrorText = "- Level "..nextMirrorLevel
 
 			if not nextLocationData then
+				local mirrorTooltipLuaValue = 
+				{
+					BaseValue = GetMetaUpgradeStatDelta( upgradeData ),
+					StartingValue = (upgradeData.BaseValue or 0),
+					DisplayValue = (upgradeData.DisplayValue or 0),
+					APPrefix = "",
+					HintText = ""
+				}
+				ModifyTextBox({Id = screen.Components["BackingTooltip"..button.ParentIndex].Id,  LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
 				mirrorText = "- MAX"
 				FinalMetaUpgradePresentation(button, upgradeData.Name)
 			end
@@ -525,8 +534,8 @@ ModUtil.Path.Wrap("CreateMetaUpgradeEntry", function(baseFunc, args)
 		Id = components[metaUpgradeTotalKey].Id, Text = text,
 		LuaKey = "TempTextData", LuaValue = { Amount = totalStatChange },
 		TooltipKey = upgradeData.TotalTooltip, TooltipData = {Amount = totalStatChange },
-		FontSize = 26,
-		OffsetX = args.Screen.StatChangeX + 100, OffsetY = -32,
+		FontSize = 24,
+		OffsetX = args.Screen.StatChangeX + 90, OffsetY = -32,
 		Color = color,
 		Font = "AlegreyaSansSCBold",
 		ShadowBlur = 0, ShadowColor = {96,96,96,255}, ShadowOffset={0, 1},
@@ -570,7 +579,7 @@ ModUtil.Path.Wrap("CreateMetaUpgradeEntry", function(baseFunc, args)
 	CreateTextBox({
 		Id = components[itemBackingKey].Id,
 		Text = upgradeData.Name,
-		FontSize = 21,
+		FontSize = 19,
 		OffsetX = LevelUpUI.TextInfoBaseX,
 		OffsetY = -30,
 		Color = componentColor,
@@ -606,8 +615,8 @@ ModUtil.Path.Wrap("CreateMetaUpgradeEntry", function(baseFunc, args)
 	CreateTextBox({
 		Id = components[mirrorLevelKey].Id,
 		Text = mirrorText,
-		FontSize = 21,
-		OffsetX = LevelUpUI.TextInfoBaseX + 200,
+		FontSize = 19,
+		OffsetX = LevelUpUI.TextInfoBaseX + 190,
 		OffsetY = -30,
 		Color = componentColor,
 		Font = "AlegreyaSansSCExtraBold",
@@ -656,6 +665,9 @@ ModUtil.Path.Wrap("CreateMetaUpgradeEntry", function(baseFunc, args)
 				if locationData then
 					swapTooltipLuaValue.APPrefix = "Next Archipelago Item: "
 					swapTooltipLuaValue.HintText = (PolycosmosEvents.GiveItemInLocation(locationData.ClientLocation) or "")
+				else
+					swapTooltipLuaValue.APPrefix = ""
+					swapTooltipLuaValue.HintText = ""
 				end
 				SetInteractProperty({ DestinationId = components[itemBackingKey.."Swap"].Id, Property = "TooltipOffsetX", Value = 950 })
 				CreateTextBox({ Id = components[itemBackingKey.."Swap"].Id, Text = upgradeName,
@@ -703,6 +715,16 @@ ModUtil.Path.Wrap("CreateMetaUpgradeEntry", function(baseFunc, args)
 		ModifyTextBox({Id = components["BackingTooltip"..k].Id,  LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
 		StyxScribe.Send(styx_scribe_send_prefix.."Locations hinted:"..mirrorHintsCache)
 		mirrorHintsCache = ""
+	else
+		local mirrorTooltipLuaValue = 
+		{
+			BaseValue = GetMetaUpgradeStatDelta( upgradeData ),
+			StartingValue = (upgradeData.BaseValue or 0),
+			DisplayValue = (upgradeData.DisplayValue or 0),
+			APPrefix = "",
+			HintText = ""
+		}
+		ModifyTextBox({Id = components["BackingTooltip"..k].Id,  LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
 	end
 
 	local screen = ScreenAnchors.LevelUpScreen
@@ -792,6 +814,16 @@ ModUtil.Path.Wrap("CreateArrowButton", function(baseFunc, index, args)
 			HintText = (PolycosmosEvents.GiveItemInLocation(locationData.ClientLocation) or "")
 		}
 		ModifyTextBox({Id = components[key].Id, LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
+	else
+		local mirrorTooltipLuaValue = 
+		{
+			BaseValue = GetMetaUpgradeStatDelta(upgradeData) ,
+			StartingValue = (upgradeData.BaseValue or 0),
+			DisplayValue = (upgradeData.DisplayValue or 0),
+			APPrefix = "",
+			HintText = ""
+		}
+		ModifyTextBox({Id = components[key].Id, LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
 	end
 	return components[key]
 end)
@@ -799,17 +831,17 @@ end)
 -- the tooltips we added will make the boon tray screen ugly, so we need to assign empty lua values when it tries to generate tooltips
 ModUtil.Path.Wrap("SetupMetaIconTrayTooltip", function(baseFunc, button, upgradeName, upgradeData, offsetX, args )
 	baseFunc( button, upgradeName, upgradeData, offsetX, args )
-	local mirrorTooltipLuaValue = 
-	{
-		Amount = 1,
-		BaseValue = GetMetaUpgradeStatDelta( upgradeData ),
-		StartingValue = (upgradeData.BaseValue or 0),
-		CurrentValue = currentValue,
-		DisplayValue = (upgradeData.DisplayValue or 0)
-	}
 	if MirrorUpgradeTable[PolycosmosMirrorManager.InternalToClient[upgradeData.Name]] then
+		local mirrorTooltipLuaValue = 
+		{
+			Amount = 1,
+			BaseValue = GetMetaUpgradeStatDelta( upgradeData ),
+			StartingValue = (upgradeData.BaseValue or 0),
+			CurrentValue = currentValue,
+			DisplayValue = (upgradeData.DisplayValue or 0)
+		}
 		mirrorTooltipLuaValue.HintText = ""
 		mirrorTooltipLuaValue.APPrefix = ""
+		ModifyTextBox({Id = button.Id,  LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
 	end
-	ModifyTextBox({Id = button.Id,  LuaKey = "TempTextData", LuaValue = mirrorTooltipLuaValue})
 end)

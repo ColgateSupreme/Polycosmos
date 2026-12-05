@@ -274,9 +274,9 @@ ModUtil.Path.Wrap("HandleDeath", function(baseFunc, currentRun, killer, killingU
     if PolycosmosQoL.UsedQuickRestart then
         RemoveInputBlock({ Name = "QuickRestart" })
     end
-    
+
     return baseFunc(currentRun, killer, killingUnitWeapon)
-end)
+end, PolycosmosQoL)
 
 ModUtil.Path.Context.Wrap("HandleDeath", function ()
     ModUtil.Path.Wrap("LoadMap", function(baseFunc, argTable)
@@ -293,7 +293,7 @@ ModUtil.Path.Context.Wrap("HandleDeath", function ()
         --In some cases IsDead will be set to false by DoPatches() causing the "mirror bug"
         CurrentRun.Hero.IsDead = true
     end)
-end)
+end, PolycosmosQoL)
 
 ModUtil.Path.Wrap("WindowDropEntrance", function( baseFunc, ... )
     local val = baseFunc(...)

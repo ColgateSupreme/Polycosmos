@@ -388,8 +388,12 @@ end
 
 ModUtil.Path.Wrap("HandleDeath", function( baseFunc, currentRun, killer, killingUnitWeapon )
 
+    if PolycosmosQoL.UsedQuickRestart then
+        RemoveInputBlock({ Name = "QuickRestart" })
+    end
     if not deathlink_flag and not PolycosmosQoL.UsedQuickRestart then
         PolycosmosEvents.SendDeathlink()
+        DebugPrint({Text = "HandleDeath called"})
     end
     deathlink_flag = false
 	return baseFunc(currentRun, killer, killingUnitWeapon)
@@ -651,7 +655,7 @@ function PolycosmosEvents.SetUpGameWithData()
         for _, count in pairs(GameState.TrovesCompleted) do
             totalCount = totalCount + count
         end
-        StyxScribe.Send(styx_scribe_send_prefix.."Troves Completed-"..totalCount)
+        --StyxScribe.Send(styx_scribe_send_prefix.."Troves Completed-"..totalCount)
     end
 
     if (GameState.MetaUpgrades["BiomeSpeedShrineUpgrade"] == 0 and CurrentRun ~= nil) then
